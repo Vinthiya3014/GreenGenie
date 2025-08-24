@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenGenie • Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --green: #2ecc71;
+      --dark: #1f2937;
+      --card: rgba(255, 255, 255, 0.88);
+      --shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      background-size: 400% 400%;
+      animation: bgMove 20s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topbar .logo {
+      font-size: 22px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      flex: 1;
+    }
+    .topbar .logout {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    .page {
+      padding: 80px 16px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      margin-top: 60px;
+      width: min(520px, 94vw);
+      background: var(--card);
+      backdrop-filter: saturate(160%) blur(8px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px 24px 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-header .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .card-header .logo {
+      font-size: 24px;
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      margin: 0;
+      color: #222;
+    }
+
+    .back-link {
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    select.input, input.input {
+      width: 100%;
+      padding: 10px 14px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 14px;
+      font-size: 16px;
+      font-family: inherit;
+      outline-color: var(--green);
+      transition: outline-color 0.3s ease;
+    }
+    select.input:focus, input.input:focus {
+      outline-color: var(--green);
+      border-color: var(--green);
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+
+    .btn {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #27ae60;
+    }
+
+    .btn.green {
+      background-color: var(--green);
+    }
+
+    #out.lead {
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--dark);
+      min-height: 28px;
+    }
+
+    .file-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.file-upload-label {
+  cursor: pointer;
+  padding: 10px 18px;
+  background-color: var(--green);
+  color: white;
+  border-radius: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition: background-color 0.3s ease;
+}
+
+.file-upload-label:hover {
+  background-color: #27ae60;
+}
+
+.file-upload input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+#file-name {
+  font-style: italic;
+  color: #555;
+  font-size: 14px;
+  user-select: none;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+    /* Floating BG System */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .float {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatAnim linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatAnim {
+      0% {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-20vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .leaf {
+      background: radial-gradient(circle, #a0d468, #7bb661);
+      box-shadow: 0 0 10px #7bb661;
+    }
+
+    /* Bottom Navbar */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+  #out.lead {
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+
+    .navbar a.active {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .navbar i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    #detected {
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: #e6f4ea; /* very light green */
+  border: 1.5px solid var(--green);
+  border-radius: 14px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 16px;
+  max-width: 100%;
+  word-wrap: break-word;
+  box-shadow: 0 2px 6px rgba(46, 204, 113, 0.2);
+  user-select: text;
+}
+#out.lead {
+  margin-top: 6px; /* reduced from 14px */
+  margin-bottom: 4px; /* optional: add bottom margin if needed */
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--dark);
+  min-height: 28px;
+  text-align: center;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div class="topbar">
+    <div class="logo">🌱</div>
+    <h1>GreenGenie</h1>
+    <a href="login.html" class="logout">Logout</a>
+  </div>
+
+  <!-- Floating Background -->
+  <div class="floating-bg" id="floating"></div>
+  <script>
+    function startFloating(type) {
+      const container = document.getElementById("floating");
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.classList.add("float", type);
+
+        const size = Math.random() * 30 + 10;
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (8 + Math.random() * 10) + "s";
+
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 20000);
+      }, 500);
+    }
+    startFloating("leaf");
+  </script>
+
+  <div class="page">
+    <div class="card">
+      <div class="card-header">
+        <a class="back-link" href="index.html">← Back</a>
+        <div class="header">
+          <div class="logo">⚡</div>
+          <h2>Calculator</h2>
+        </div>
+      </div>
+
+      <label>Device</label>
+      <select id="device" class="input">
+        <option value="Fan">Fan</option>
+        <option value="AC">Air Conditioner</option>
+        <option value="TV">Television</option>
+        <option value="Refrigerator">Refrigerator</option>
+        <option value="Laptop">Laptop</option>
+        <option value="Light">LED Light</option>
+      </select>
+
+      <label>Power (W)</label>
+      <input id="power" type="number" class="input" placeholder="e.g. 75" />
+
+      <label>Hours</label>
+      <input id="hours" type="number" class="input" placeholder="e.g. 3" />
+
+      <div class="actions">
+        <button class="btn green" onclick="calc()">Calculate</button>
+        <button class="btn" onclick="save()">Save & Earn</button>
+      </div>
+      <p id="out" class="lead"></p>
+
+<label style="display: block; text-align: center;">📷 Detect Device</label>
+<div class="file-upload">
+  <label for="photoInput" class="file-upload-label">
+    <i class="fa-solid fa-upload"></i> Choose File
+  </label>
+  <input type="file" id="photoInput" accept="image/*" capture="environment" onchange="handleFileChange(this)" />
+  <span id="file-name">No file chosen</span>
+</div>
+<p id="detected" style="color:green; font-weight:bold;"></p>
+
+    </div>
+  </div>
+
+  <script>
+    const EF = 0.82; // kg CO2 per kWh (demo)
+
+    function calc() {
+      const w = parseFloat(document.getElementById('power').value || 0);
+      const h = parseFloat(document.getElementById('hours').value || 0);
+      const kwh = (w * h / 1000).toFixed(2);
+      const co2 = (kwh * EF).toFixed(2);
+      document.getElementById('out').innerText = `Usage ~ ${kwh} kWh → ${co2} kg CO₂`;
+      return { kwh: parseFloat(kwh), co2: parseFloat(co2) };
+    }
+
+    function createBubble(extra = false) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+      bubble.style.left = Math.random() * window.innerWidth + "px";
+      const size = extra ? 30 + Math.random() * 40 : 10 + Math.random() * 20;
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.animationDuration = (extra ? 3 : 5 + Math.random() * 5) + "s";
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 10000);
+    }
+    setInterval(() => createBubble(), 1500);
+
+    async function save() {
+      const r = calc();
+      if (!r.kwh) { alert('Enter values first'); return; }
+      try {
+        const name = localStorage.getItem('gg_name') || 'Student';
+        const device = document.getElementById('device').value;
+        const res = await fetch('/api/footprint', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, device, kwh: r.kwh, co2: r.co2 })
+        });
+        const data = await res.json();
+        alert(`Saved! ${data.message}`);
+
+        // 🎈 Celebration bubbles
+        for (let i = 0; i < 10; i++) setTimeout(() => createBubble(true), i * 150);
+
+      } catch (e) {
+        alert('Backend not reachable');
+      }
+    }
+  </script>
+
+  <!-- TensorFlow + Teachable Machine -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <script>
+    let model;
+
+    // Load local model
+    const MODEL_URL = "./";
+
+    async function loadModel() {
+      model = await tmImage.load(MODEL_URL + "model.json", MODEL_URL + "metadata.json");
+      console.log("✅ AI Model Loaded!");
+    }
+    loadModel();
+
+    async function detectDevice(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.onload = async () => {
+        const prediction = await model.predict(img);
+        prediction.sort((a, b) => b.probability - a.probability);
+        const device = prediction[0].className;
+        const conf = (prediction[0].probability * 100).toFixed(1);
+
+        document.getElementById("detected").innerText = `Detected: ${device} (${conf}%)`;
+
+        // ✅ Map model labels to dropdown values
+        const mapping = {
+          "fan": "Fan",
+          "Air Conditioner": "AC",
+          "Laptop": "Laptop",
+          "Refrigerator": "Refrigerator",
+          "Television": "TV",
+          "LED Light": "Light"
+        };
+
+        document.getElementById("device").value = mapping[device] || "Fan";
+
+        // Suggest default average wattage
+        const watts = {
+          Fan: 250,
+          AC: 1500,
+          TV: 200,
+          Refrigerator: 400,
+          Laptop: 300,
+          Light: 120
+        };
+        document.getElementById("power").value = watts[mapping[device]] || 100;
+      }
+    }
+
+    function handleFileChange(input) {
+  const fileNameSpan = document.getElementById("file-name");
+  if (input.files.length > 0) {
+    fileNameSpan.textContent = input.files[0].name;
+  } else {
+    fileNameSpan.textContent = "No file chosen";
+  }
+  detectDevice(input);
+}
+
+  </script>
+
+  <!-- Bottom Navigation -->
+  <div class="navbar">
+    <a href="tracker.html"><i class="fa-solid fa-chart-line"></i>Tracker</a>
+    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="progress.html"><i class="fa-solid fa-bars-progress"></i>Progress</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+  </div>
+
+</body>
+</html>

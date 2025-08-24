@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenGenie • Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== Top Navbar ===== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topbar .logo {
+      font-size: 22px;
+      background-color: transparent;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      flex: 1;
+    }
+    .topbar .logout {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    /* ===== Bottom navigation bar ===== */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .navbar a.active {
+      color: green;
+      font-weight: bold;
+    }
+    .navbar i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    /* Page spacing so content not hidden by fixed navs */
+    .page {
+      padding: 80px 16px 80px; /* topbar + bottombar space */
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="floating-bg" id="floating"></div>
+
+<script>
+function startFloating(type){
+  const container = document.getElementById("floating");
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.classList.add("float", type);
+    const size = Math.random()*30 + 10;
+    el.style.width = size+"px";
+    el.style.height = size+"px";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.animationDuration = (8 + Math.random()*10) + "s";
+    container.appendChild(el);
+    setTimeout(()=>el.remove(), 20000);
+  }, 500);
+}
+startFloating("bubble");
+</script>
+
+<!-- Earth Glow -->
+<div id="earth-glow"></div>
+<style>
+#earth-glow {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg') no-repeat center/cover;
+  border-radius: 50%;
+  box-shadow: 0 0 20px 5px rgba(0,255,100,0.6);
+  transition: box-shadow 0.5s ease;
+}
+</style>
+<script>
+function updateEarthGlow(points){
+  const glow = Math.min(points/10, 50); 
+  document.getElementById('earth-glow').style.boxShadow = 
+    `0 0 ${20+glow}px ${5+glow/2}px rgba(0,255,100,0.8)`;
+}
+updateEarthGlow(120);
+</script>
+
+<!-- ===== Top Navbar ===== -->
+<div class="topbar">
+ <div class="logo">🌱</div>
+  <h1>GreenGenie</h1>
+  <a href="login.html" class="logout">Logout</a>
+</div>
+
+<!-- Page Content -->
+<div class="page">
+  <div class="card">
+    <h2 id="hello">Hello!</h2>
+    <p class="lead">Pick a tool to start your eco journey.</p>
+
+    <div class="grid">
+      <button class="tile" onclick="go('calculator.html')">⚡<br/>Calculator</button>
+      <button class="tile" onclick="go('tips.html')">💡<br/>Tips</button>
+      <button class="tile" onclick="go('challenges.html')">🎯<br/>Challenges</button>
+      <button class="tile" onclick="go('leaderboard.html')">🏆<br/>Leaderboard</button>
+    </div>
+
+    <p class="footer-note">Pro tip: complete challenges to climb the leaderboard.</p>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="navbar">
+  <a href="tracker.html"><i class="fa-solid fa-chart-line"></i>Tracker</a>
+  <a href="index.html" class="active"><i class="fa-solid fa-house"></i>Home</a>
+  <a href="progress.html"><i class="fa-solid fa-bars-progress"></i>Progress</a>
+  <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+</div>
+
+<script>
+function go(p){ location.href=p; }
+const name = localStorage.getItem('gg_name') || 'Student';
+document.getElementById('hello').innerText = 'Hello, ' + name + '! Ready to save energy?';
+</script>
+</body>
+</html>

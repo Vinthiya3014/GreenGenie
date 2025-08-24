@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenGenie • Profile</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    /* Root variables */
+    :root {
+      --green: #2e7d32;
+      --green-light: #d9f2d9;
+      --green-dark: #1b4d1b;
+      --white: #fff;
+      --gray-light: #f0f6f0;
+    }
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      background: linear-gradient(135deg, #6ab04c, #52b788);
+      overflow-x: hidden;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: var(--white);
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topbar .logo {
+      font-size: 22px;
+    }
+    .topbar h1 {
+      flex: 1;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--green);
+    }
+    .topbar .logout {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    /* Page */
+    .page {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 116px);
+      padding: 80px 20px 80px; /* topbar + navbar space */
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Card */
+    .card {
+      background: var(--green-light);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      color: var(--green-dark);
+    }
+    .card .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--green-dark);
+    }
+    .card .header i {
+      font-size: 36px;
+      color: var(--green);
+    }
+
+    /* Inputs */
+    .input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--green);
+      border-radius: 8px;
+      font-size: 16px;
+      margin: 8px 0 12px;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--green-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: 0.3s;
+      background: #777;
+      color: white;
+    }
+    .btn:hover { background: #555; }
+    .btn.green {
+      background: var(--green);
+    }
+    .btn.green:hover {
+      background: var(--green-dark);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      background: var(--white);
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 1000;
+    }
+    .navbar a {
+      color: var(--green-dark);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .navbar a i {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+    .navbar a.active,
+    .navbar a:hover {
+      background: var(--green-light);
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Bubble background */
+    .bubbles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      animation: rise 15s linear infinite;
+      opacity: 0.3;
+    }
+    @keyframes rise {
+      0% { transform: translateY(100vh) scale(1); opacity: 0.3; }
+      100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bubble background -->
+  <div class="bubbles-container"></div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="logo">🌱</div>
+    <h1>GreenGenie</h1>
+    <a href="login.html" class="logout">Logout</a>
+  </div>
+
+  <!-- Page content -->
+  <div class="page">
+    <div class="card">
+      <div class="header">
+        <i class="fa-solid fa-user-circle"></i>
+        <h2 id="username">Student</h2>
+      </div>
+
+      <p><b>Total Points:</b> <span id="points">0</span> 🏆</p>
+      <p><b>Challenges Joined:</b> <span id="joined">0</span></p>
+
+      <hr style="margin: 15px 0" />
+
+      <h3>📝 Change Name</h3>
+      <input type="text" id="name" class="input" placeholder="Enter your name" autocomplete="off"/>
+      <button class="btn green" onclick="saveName()">💾 Save Name</button>
+
+      <hr style="margin: 15px 0" />
+
+      <h3>🌍 Update Bio</h3>
+      <textarea id="bio" class="input" rows="3" placeholder="Say something about your eco journey..."></textarea>
+      <button class="btn" onclick="saveBio()">💾 Save Bio</button>
+
+      <p id="bioText" style="margin-top: 10px; color: #444; font-style: italic;"></p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="tracker.html"><i class="fa-solid fa-chart-line"></i>Tracker</a>
+    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="progress.html"><i class="fa-solid fa-bars-progress"></i>Progress</a>
+    <a href="profile.html" class="active"><i class="fa-solid fa-user"></i>Profile</a>
+  </div>
+
+  <script>
+    // Load profile info
+    async function loadProfile() {
+      const name = localStorage.getItem("gg_name") || "Student";
+      const bio = localStorage.getItem("gg_bio") || "";
+
+      document.getElementById("username").innerText = name;
+      document.getElementById("name").value = name;
+      document.getElementById("bio").value = bio;
+      document.getElementById("bioText").innerText = bio ? `“${bio}”` : "";
+
+      try {
+        const res = await fetch(`/api/progress?name=${name}`);
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById("points").innerText = data.points || 0;
+          document.getElementById("joined").innerText = data.challenges ? data.challenges.length : 0;
+        }
+      } catch (e) {
+        console.log("Profile load error", e);
+      }
+    }
+
+    function saveName() {
+      const newName = document.getElementById("name").value.trim();
+      if (newName) {
+        localStorage.setItem("gg_name", newName);
+        document.getElementById("username").innerText = newName;
+        alert("✅ Name updated!");
+      }
+    }
+
+    function saveBio() {
+      const newBio = document.getElementById("bio").value.trim();
+      localStorage.setItem("gg_bio", newBio);
+      document.getElementById("bioText").innerText = newBio ? `“${newBio}”` : "";
+      alert("✅ Bio updated!");
+    }
+
+    // Bubble effect
+    const bubblesContainer = document.querySelector(".bubbles-container");
+    function randomRange(min, max) { return Math.random() * (max - min) + min; }
+    function createBubble() {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+      const size = randomRange(20, 80);
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${randomRange(0, 100)}vw`;
+      bubble.style.bottom = `-100px`;
+      bubble.style.animationDuration = `${randomRange(12, 20)}s`;
+      bubble.style.animationDelay = `${randomRange(0, 10)}s`;
+      bubblesContainer.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 22000);
+    }
+    setInterval(createBubble, 700);
+    for (let i = 0; i < 15; i++) { createBubble(); }
+
+    loadProfile();
+  </script>
+</body>
+</html>

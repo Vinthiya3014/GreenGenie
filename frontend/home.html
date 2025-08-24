@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenGenie - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2ecc71;
+    --dark:#1f2937;
+    --card: rgba(255,255,255,.88);
+    --shadow: 0 12px 30px rgba(16,24,40,.12);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--dark);
+    background: linear-gradient(120deg, #d4f4dd, #a7e9af, #71c9ce);
+    background-size: 400% 400%;
+    animation: bgMove 20s ease infinite;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Landing Page Card */
+  .landing-card{
+    text-align:center;
+    background: var(--card);
+    padding: 60px 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    max-width: 600px;
+    width: 90%;
+    animation: fadein 1s ease;
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes fadein{from{opacity:0; transform: translateY(20px);} to{opacity:1; transform: translateY(0);}}
+  .landing-title{
+    font-size: 60px;
+    font-weight: 800;
+    color: var(--green);
+    margin: 0 0 20px;
+  }
+  .landing-tagline{
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    opacity: 0.85;
+  }
+  .btn{
+    background: var(--green);
+    color: #fff;
+    border:none;
+    padding: 16px 32px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s;
+  }
+  .btn:hover{
+    box-shadow: 0 8px 22px rgba(17,24,39,.2);
+    transform: translateY(-2px);
+  }
+
+  /* Floating background elements */
+  .floating-bg{
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff55, #00cfff88);
+    box-shadow: 0 0 10px #00cfff88;
+    width: 30px;
+    height: 30px;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-bg">
+  <!-- Example bubbles -->
+  <div class="bubble" style="left:10%; animation-duration:18s;"></div>
+  <div class="bubble" style="left:40%; width:40px; height:40px; animation-duration:22s;"></div>
+  <div class="bubble" style="left:70%; width:25px; height:25px; animation-duration:20s;"></div>
+</div>
+
+<div class="landing-card">
+  <h1 class="landing-title">GreenGenie</h1>
+  <p class="landing-tagline">Play Green, Live Clean</p>
+  <button class="btn" onclick="location.href='login.html'">Get Started</button>
+</div>
+
+</body>
+</html>

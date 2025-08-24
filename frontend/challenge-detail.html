@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenGenie • Challenge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --green: #2ecc71;
+      --dark: #1f2937;
+      --card: rgba(255, 255, 255, 0.88);
+      --shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      background-size: 400% 400%;
+      animation: bgMove 20s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+.topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topbar .logo {
+      font-size: 22px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      flex: 1;
+    }
+    .topbar .logout {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    .page {
+      padding: 80px 16px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      margin-top: 60px;
+      width: min(520px, 94vw);
+      background: var(--card);
+      backdrop-filter: saturate(160%) blur(8px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 60px 24px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      color: #444;
+    }
+
+    .link {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+.btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+
+  display: block;
+  margin: 20px auto 0; /* Top spacing + center horizontally */
+  text-align: center;
+}
+
+    .btn:hover {
+      background: #27ae60;
+    }
+
+    /* Bottom Navbar */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .navbar a.active {
+      color: green;
+      font-weight: bold;
+    }
+
+    .navbar i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    /* Floating BG */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .float {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatAnim linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatAnim {
+      0% {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-20vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .bulb {
+      background: radial-gradient(circle, #fff, #ffeb3b);
+      box-shadow: 0 0 12px #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="logo">🌱</div>
+    <h1>GreenGenie</h1>
+    <a href="login.html" class="logout">Logout</a>
+  </div>
+
+  <!-- Floating background -->
+  <div class="floating-bg" id="floating"></div>
+  <script>
+    function startFloating(type) {
+      const container = document.getElementById("floating");
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.classList.add("float", type);
+
+        const size = Math.random() * 30 + 10;
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (8 + Math.random() * 10) + "s";
+
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 20000);
+      }, 500);
+    }
+    startFloating("bulb");
+  </script>
+
+  <!-- Page -->
+  <div class="page">
+    <div class="card">
+      <a href="challenges.html" class="link">← Back</a>
+      <h2 id="title">Loading...</h2>
+      <p id="desc">Please wait...</p>
+      <button id="joinBtn" class="btn" onclick="joinChallenge()">✅ Join & Complete</button>
+      <p id="done" style="margin-top:10px;font-weight:bold;"></p>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    async function loadDetail() {
+      try {
+        const res = await fetch("/api/challenges");
+        if (!res.ok) throw new Error("Server error");
+
+        const all = await res.json();
+        const c = all.find(x => x.id == id);
+
+        if (c) {
+          document.getElementById("title").innerText = c.title;
+          document.getElementById("desc").innerText = c.description || "🌱 No description available.";
+        } else {
+          document.getElementById("title").innerText = "Challenge not found";
+          document.getElementById("desc").innerText = "⚠️ Invalid challenge ID.";
+          document.getElementById("joinBtn").style.display = "none";
+        }
+      } catch (e) {
+        document.getElementById("title").innerText = "Error loading";
+        document.getElementById("desc").innerText = "⚠️ Could not load challenge data.";
+      }
+    }
+
+    async function joinChallenge() {
+      const name = localStorage.getItem("gg_name") || "Student";
+      const btn = document.getElementById("joinBtn");
+
+      try {
+        const res = await fetch("/api/join-challenge", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, challengeId: parseInt(id) })
+        });
+
+        if (!res.ok) throw new Error("Failed to join");
+
+        const data = await res.json();
+
+        btn.innerText = "✅ Completed!";
+        btn.disabled = true;
+        btn.style.background = "#777";
+
+        document.getElementById("done").innerHTML = `
+          🎉 Well done, <b>${name}</b>! <br>
+          You now have <b>${data.user.points}</b> points. 🏆<br>
+          <div style="text-align: center; margin-top: 15px;">
+  <a href="progress.html" style="
+    display: inline-block;
+    color: white;
+    background: var(--green);
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease;
+  "
+  onmouseover="this.style.background='#27ae60'"
+  onmouseout="this.style.background='var(--green)'">
+    👉 View My Progress
+  </a>
+</div>
+
+
+        `;
+      } catch (e) {
+        document.getElementById("done").innerText = "⚠️ Error saving progress.";
+      }
+    }
+
+    loadDetail();
+  </script>
+
+  <!-- Bottom Navigation -->
+  <div class="navbar">
+    <a href="tracker.html"><i class="fa-solid fa-chart-line"></i>Tracker</a>
+    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="progress.html"><i class="fa-solid fa-bars-progress"></i>Progress</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+  </div>
+
+</body>
+</html>

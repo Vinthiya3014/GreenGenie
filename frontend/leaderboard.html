@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenGenie • Leaderboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --green: #2ecc71;
+      --dark: #1f2937;
+      --card: rgba(255,255,255,.88);
+      --shadow: 0 12px 30px rgba(16,24,40,.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      background-size: 400% 400%;
+      animation: bgMove 20s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Top Navbar */.topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topbar .logo {
+      font-size: 22px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      flex: 1;
+    }
+    .topbar .logout {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    
+
+    .page {
+      padding: 80px 16px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: min(520px, 94vw);
+      background: var(--card);
+      backdrop-filter: saturate(160%) blur(8px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+    }
+
+    /* Updated Card Header (no class conflict) */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card-header .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .card-header .logo {
+      font-size: 24px;
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      margin: 0;
+      color: #222;
+    }
+
+    .back-link {
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .rank {
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .badge {
+      background: #ecfdf5;
+      color: #065f46;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .progress {
+      height: 10px;
+      background: #ecfdf5;
+      border-radius: 999px;
+      overflow: hidden;
+      width: 120px;
+      margin-left: 10px;
+    }
+
+    .progress > i {
+      display: block;
+      height: 100%;
+      background: #22c55e;
+    }
+
+    .gold { filter: drop-shadow(0 4px 10px rgba(234,179,8,.35)); }
+    .silver { filter: drop-shadow(0 4px 10px rgba(148,163,184,.35)); }
+    .bronze { filter: drop-shadow(0 4px 10px rgba(168,85,33,.35)); }
+
+    /* Floating animation background */
+    .floating-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .float {
+      position: absolute;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .star {
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #fff, #fffa);
+      box-shadow: 0 0 15px #fff, 0 0 30px #0ff;
+      border-radius: 50%;
+    }
+
+    /* Bottom Navbar */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .navbar a.active {
+      color: green;
+      font-weight: bold;
+    }
+
+    .navbar i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div class="topbar">
+    <div class="logo">🌱</div>
+    <h1>GreenGenie</h1>
+    <a href="login.html" class="logout">Logout</a>
+  </div>
+
+  <!-- Floating background elements -->
+  <div class="floating-bg" id="floating"></div>
+
+  <!-- Page Content -->
+  <div class="page">
+    <div class="card">
+      <div class="card-header">
+        <a class="back-link" href="index.html">← Back</a>
+        <div class="header">
+          <div class="logo">🏆</div>
+          <h2>Leaderboard</h2>
+        </div>
+      </div>
+      <ul id="board" class="list"></ul>
+    </div>
+  </div>
+
+  <!-- Bottom Navbar -->
+  <div class="navbar">
+    <a href="tracker.html"><i class="fa-solid fa-chart-line"></i>Tracker</a>
+    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="progress.html"><i class="fa-solid fa-bars-progress"></i>Progress</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+  </div>
+
+  <!-- Floating animation script -->
+  <script>
+    function startFloating(type){
+      const container = document.getElementById("floating");
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.classList.add("float", type);
+        const size = Math.random() * 30 + 10;
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (8 + Math.random() * 10) + "s";
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 20000);
+      }, 500);
+    }
+    startFloating("star");
+  </script>
+
+  <!-- Leaderboard Load Script -->
+  <script>
+    function medal(i) {
+      return i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1);
+    }
+    function medalClass(i) {
+      return i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+    }
+
+    async function loadBoard() {
+      try {
+        const res = await fetch("/api/leaderboard");
+        const data = await res.json();
+        document.getElementById('board').innerHTML = data.map((u, i) => `
+          <li class="item">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="rank ${medalClass(i)}">${medal(i)}</span>
+              <b>${u.name}</b>
+              <div class="progress"><i style="width:${Math.min(100, u.points)}%"></i></div>
+            </div>
+            <span>${u.points} pts</span>
+          </li>`).join('');
+      } catch (e) {
+        document.getElementById('board').innerHTML = '<li class="item">Backend not reachable</li>';
+      }
+    }
+
+    loadBoard();
+  </script>
+
+</body>
+</html>

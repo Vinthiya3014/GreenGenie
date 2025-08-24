@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenGenie • Daily Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --green: #2ecc71;
+      --dark: #1f2937;
+      --card: rgba(255, 255, 255, 0.88);
+      --shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      background-size: 400% 400%;
+      animation: bgMove 20s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+.topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topbar .logo {
+      font-size: 22px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      flex: 1;
+    }
+    .topbar .logout {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    
+    .page {
+      padding: 80px 16px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: min(520px, 94vw);
+      background: var(--card);
+      backdrop-filter: saturate(160%) blur(8px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-header .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .card-header .logo {
+      font-size: 24px;
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      margin: 0;
+      color: #222;
+    }
+
+    .back-link {
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 0.95rem;
+    }
+
+    h3 {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #111;
+    }
+
+    canvas {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      padding: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Bottom Navbar */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .navbar a.active {
+      color: green;
+      font-weight: bold;
+    }
+
+    .navbar i {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div class="topbar">
+    <div class="logo">🌱</div>
+    <h1>GreenGenie</h1>
+    <a href="login.html" class="logout">Logout</a>
+  </div>
+
+  <!-- Page Content -->
+  <div class="page">
+    <div class="card">
+      <div class="card-header">
+        <a class="back-link" href="index.html">← Back</a>
+        <div class="header">
+          <div class="logo">📊</div>
+          <h2>Daily Tracker</h2>
+        </div>
+      </div>
+
+      <!-- Chart.js Canvas -->
+      <canvas id="trackerChart" style="max-height:300px;"></canvas>
+
+      <h3>Daily Logs</h3>
+      <div id="trackerList" class="list"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="navbar">
+    <a href="tracker.html" class="active"><i class="fa-solid fa-chart-line"></i>Tracker</a>
+    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="progress.html"><i class="fa-solid fa-bars-progress"></i>Progress</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    async function loadTracker() {
+      const name = localStorage.getItem("gg_name") || "Student";
+      try {
+        const res = await fetch(`/api/tracker/${name}`);
+        if (!res.ok) throw new Error("Tracker error");
+        const data = await res.json();
+
+        const dates = Object.keys(data).sort();
+        const kwhData = dates.map(d => data[d].kwh.toFixed(2));
+        const co2Data = dates.map(d => data[d].co2.toFixed(2));
+        const pointsData = dates.map(d => data[d].points);
+
+        const ctx = document.getElementById("trackerChart").getContext("2d");
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: dates,
+            datasets: [
+              {
+                label: "⚡ kWh",
+                data: kwhData,
+                backgroundColor: "rgba(54, 162, 235, 0.6)"
+              },
+              {
+                label: "🌍 CO₂ (kg)",
+                data: co2Data,
+                backgroundColor: "rgba(255, 99, 132, 0.6)"
+              },
+              {
+                label: "🏆 Points",
+                data: pointsData,
+                backgroundColor: "rgba(75, 192, 192, 0.6)"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "top" } },
+            scales: { x: { stacked: false }, y: { beginAtZero: true } }
+          }
+        });
+
+        let html = "";
+        dates.reverse().forEach(date => {
+          const d = data[date];
+          html += `
+            <div class="item">
+              <b>${date}</b><br>
+              Devices: ${d.devices.join(", ")}<br>
+              ⚡ ${d.kwh.toFixed(2)} kWh → 🌍 ${d.co2.toFixed(2)} kg CO₂<br>
+              🏆 ${d.points} pts
+            </div>
+          `;
+        });
+        document.getElementById("trackerList").innerHTML = html || "<p>No logs yet.</p>";
+      } catch (e) {
+        console.error("❌ Error loading tracker:", e);
+        document.getElementById("trackerList").innerText = "⚠️ Could not load tracker";
+      }
+    }
+
+    loadTracker();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenGenie • Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head><body>
+<div class="page">
+  <div class="blob"></div>
+  <div class="card">
+    <div class="header">
+      <div class="logo">🌱</div>
+      <div><h1>GreenGenie</h1><p class="lead">Save energy, earn points, go green!</p></div>
+    </div>
+
+    <label>Your name</label>
+    <input id="username" type="text" placeholder="e.g. Alex" class="input"/>
+
+    <div class="actions">
+      <button class="btn green" onclick="login()">Login</button>
+      <button class="btn" onclick="guest()">Continue as Guest</button>
+    </div>
+
+    <p class="footer-note">For demo only — name is stored locally.</p>
+  </div>
+</div>
+<script>
+function login(){
+  const n = document.getElementById('username').value.trim();
+  if(!n){ alert('Please enter your name'); return; }
+  localStorage.setItem('gg_name', n);
+  if(!localStorage.getItem('gg_points')) localStorage.setItem('gg_points','0');
+  location.href = 'index.html';
+}
+function guest(){
+  localStorage.setItem('gg_name','Guest');
+  if(!localStorage.getItem('gg_points')) localStorage.setItem('gg_points','0');
+  location.href='index.html';
+}
+</script>
+</body></html>

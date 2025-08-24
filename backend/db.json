@@ -1,0 +1,183 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alex",
+      "points": 150
+    },
+    {
+      "id": 2,
+      "name": "Ben",
+      "points": 120
+    },
+    {
+      "id": 3,
+      "name": "Carol",
+      "points": 90
+    },
+    {
+      "id": 4,
+      "name": "aishu",
+      "points": 110,
+      "streak": 3
+    },
+    {
+      "id": 5,
+      "name": "ammu",
+      "points": 57,
+      "streak": 3
+    },
+    {
+      "id": 6,
+      "name": "Guest",
+      "points": 832,
+      "streak": 1,
+      "challenges": [
+        1,
+        2
+      ],
+      "logs": [
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 0.04,
+          "co2": 0.03,
+          "points": 0
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 0.06,
+          "co2": 0.05,
+          "points": 0
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 0.04,
+          "co2": 0.03,
+          "points": 0
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 0.14,
+          "co2": 0.11,
+          "points": 0
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Fan",
+          "kwh": 1.82,
+          "co2": 1.49,
+          "points": 2
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 0.29,
+          "co2": 0.24,
+          "points": 0
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 16.8,
+          "co2": 13.78,
+          "points": 17
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Light",
+          "kwh": 0.96,
+          "co2": 0.79,
+          "points": 1
+        },
+        {
+          "date": "2025-08-24",
+          "device": "Fan",
+          "kwh": 0.5,
+          "co2": 0.41,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "vinthiya",
+      "points": 200,
+      "challenges": [
+        101
+      ],
+      "logs": [
+        {
+          "date": "2025-08-23",
+          "device": "Fan",
+          "kwh": 0.29,
+          "co2": 0.24,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Renu",
+      "points": 114,
+      "streak": 0,
+      "logs": [
+        {
+          "date": "2025-08-23",
+          "device": "Laptop",
+          "kwh": 0.42,
+          "co2": 0.34,
+          "points": 0
+        },
+        {
+          "date": "2025-08-23",
+          "device": "Laptop",
+          "kwh": 0.18,
+          "co2": 0.15,
+          "points": 0
+        },
+        {
+          "date": "2025-08-23",
+          "device": "Light",
+          "kwh": 0.1,
+          "co2": 0.08,
+          "points": 0
+        },
+        {
+          "date": "2025-08-23",
+          "device": "Refrigerator",
+          "kwh": 4.2,
+          "co2": 3.44,
+          "points": 4
+        }
+      ],
+      "challenges": [
+        3,
+        2
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "id": 1,
+      "title": "Reduce AC Usage",
+      "description": "Turn off AC for 2 hours daily and open windows for fresh air 🌿",
+      "points": 50
+    },
+    {
+      "id": 2,
+      "title": "Switch to LED Bulbs",
+      "description": "Replace 3 old bulbs with energy-efficient LEDs 💡",
+      "points": 30
+    },
+    {
+      "id": 3,
+      "title": "Use Public Transport",
+      "description": "Take the bus or cycle instead of driving for one trip 🚴‍♂️",
+      "points": 40
+    }
+  ]
+}
